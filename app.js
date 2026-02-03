@@ -1,4 +1,4 @@
-// Recipe data
+// ------------------ Recipe data ------------------
 const recipes = [
     {
         id: 1,
@@ -66,10 +66,14 @@ const recipes = [
     }
 ];
 
-// DOM selection
+// ------------------ DOM Selection ------------------
 const recipeContainer = document.querySelector('#recipe-container');
 
-// Create recipe card
+// NEW: Select filter and sort buttons (Added)
+const filterButtons = document.querySelectorAll('.filters button');
+const sortButtons = document.querySelectorAll('.sorts button');
+
+// ------------------ Create Recipe Card ------------------
 const createRecipeCard = (recipe) => {
     return `
         <div class="recipe-card" data-id="${recipe.id}">
@@ -85,14 +89,64 @@ const createRecipeCard = (recipe) => {
     `;
 };
 
-// Render recipes
+// ------------------ Render Recipes ------------------
 const renderRecipes = (recipesToRender) => {
     const allCardsHTML = recipesToRender
         .map(createRecipeCard)
         .join('');
-
     recipeContainer.innerHTML = allCardsHTML;
 };
 
-// Initialize app
-renderRecipes(recipes);
+// ------------------ Filter & Sort Logic ------------------
+
+// Keep track of current filter & sort
+let currentFilter = 'all';
+let currentSort = 'none';
+
+// Function to apply filter & sort
+const updateRecipes = () => {
+    let filtered = [...recipes];
+
+    // Filter
+    if (currentFilter !== 'all') {
+        if(currentFilter === 'quick'){
+            filtered = filtered.filter(r => r.time <= 30);
+        } else {
+            filtered = filtered.filter(r => r.difficulty === currentFilter);
+        }
+    }
+
+    // Sort
+    if (currentSort === 'name') {
+        filtered.sort((a,b) => a.title.localeCompare(b.title));
+    } else if (currentSort === 'time') {
+        filtered.sort((a,b) => a.time - b.time);
+    }
+
+    renderRecipes(filtered);
+};
+
+// ------------------ Event Listeners ------------------
+
+// Filter buttons
+filterButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active')); // remove active from all
+        btn.classList.add('active'); // mark clicked as active
+        currentFilter = btn.dataset.filter;
+        updateRecipes();
+    });
+});
+
+// Sort buttons
+sortButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+        sortButtons.forEach(b => b.classList.remove('active')); // remove active from all
+        btn.classList.add('active'); // mark clicked as active
+        currentSort = btn.dataset.sort;
+        updateRecipes();
+    });
+});
+
+// ------------------ Initialize App ------------------
+renderRecipes(recipes);  // initial render

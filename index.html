@@ -14,8 +14,25 @@
     </header>
 
     <main>
+        <!-- ------------------ Filters (Added) ------------------ -->
+        <div class="controls">
+            <div class="filters">
+                <button data-filter="all" class="active">All</button>
+                <button data-filter="easy">Easy</button>
+                <button data-filter="medium">Medium</button>
+                <button data-filter="hard">Hard</button>
+                <button data-filter="quick">Quick (&lt;30min)</button>
+            </div>
+
+            <div class="sorts">
+                <button data-sort="none" class="active">Default</button>
+                <button data-sort="name">Sort by Name</button>
+                <button data-sort="time">Sort by Time</button>
+            </div>
+        </div>
+
+        <!-- Recipe cards will be rendered here by JavaScript -->
         <div id="recipe-container">
-            <!-- Recipe cards will be rendered here by JavaScript -->
         </div>
     </main>
 
