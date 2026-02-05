@@ -8,34 +8,52 @@
 </head>
 <body>
 
-    <header>
-        <h1> RecipeJS</h1>
-        <p>Your Functional Cooking Companion</p>
-    </header>
+<header>
+    <h1>RecipeJS</h1>
+    <p>Your Functional Cooking Companion</p>
 
-    <main>
-        <!-- ------------------ Filters (Added) ------------------ -->
-        <div class="controls">
-            <div class="filters">
-                <button data-filter="all" class="active">All</button>
-                <button data-filter="easy">Easy</button>
-                <button data-filter="medium">Medium</button>
-                <button data-filter="hard">Hard</button>
-                <button data-filter="quick">Quick (&lt;30min)</button>
-            </div>
+    <!-- Search -->
+    <div class="search-container">
+        <input
+            type="text"
+            id="search-input"
+            placeholder="Search recipes or ingredients..."
+            autocomplete="off"
+        />
+        <button id="clear-search" class="clear-btn" style="display:none;">✕</button>
+    </div>
+</header>
 
-            <div class="sorts">
-                <button data-sort="none" class="active">Default</button>
-                <button data-sort="name">Sort by Name</button>
-                <button data-sort="time">Sort by Time</button>
-            </div>
+<main>
+
+    <div class="controls">
+
+        <div class="filters">
+            <button data-filter="all" class="active">All</button>
+            <button data-filter="easy">Easy</button>
+            <button data-filter="medium">Medium</button>
+            <button data-filter="hard">Hard</button>
+            <button data-filter="quick">Quick (&lt;30min)</button>
+            <button data-filter="favorites">❤️ Favorites</button>
         </div>
 
-        <!-- Recipe cards will be rendered here by JavaScript -->
-        <div id="recipe-container">
+        <div class="sorts">
+            <button data-sort="none" class="active">Default</button>
+            <button data-sort="name">Sort by Name</button>
+            <button data-sort="time">Sort by Time</button>
         </div>
-    </main>
 
-    <script src="app.js"></script>
+    </div>
+
+    <!-- Counter -->
+    <div class="recipe-info">
+        <p id="recipe-count">Showing 8 of 8 recipes</p>
+    </div>
+
+    <div id="recipe-container"></div>
+
+</main>
+
+<script src="app.js"></script>
 </body>
 </html>
